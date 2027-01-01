@@ -14,6 +14,7 @@ This repository now contains the Phase 1 foundation:
 - Separate `backend/` FastAPI service
 - Separate `app/` Android companion foundation
 - Docker Compose services for PostgreSQL and Redis
+- SQLAlchemy message model with an Alembic migration
 - Backend tests and GitHub Actions checks
 - Environment template and repository hygiene
 
@@ -39,6 +40,7 @@ docker compose up -d postgres redis
 python -m venv backend/.venv
 backend/.venv/Scripts/python -m pip install --upgrade pip
 backend/.venv/Scripts/pip install -e "./backend[dev]"
+backend/.venv/Scripts/alembic -c backend/alembic.ini upgrade head
 
 backend/.venv/Scripts/python -m uvicorn app.main:app --reload --app-dir backend
 ```
