@@ -1,0 +1,974 @@
+AI Smart Inbox 🚀
+Your Messages. Your Priority. Your Control.
+
+<p align="center">
+An AI-powered unified messaging management platform that helps you organize conversations, prioritize important people, manage notifications, and prepare intelligent replies.
+</p>
+
+<p align="center">
+<img src="https://img.shields.io/badge/Project-AI%20Smart%20Inbox-blue" />
+<img src="https://img.shields.io/badge/Version-0.1.0-orange" />
+<img src="https://img.shields.io/badge/Status-Development-orange" />
+<img src="https://img.shields.io/badge/Python-3.12-blue" />
+<img src="https://img.shields.io/badge/Next.js-TypeScript-black" />
+<img src="https://img.shields.io/badge/AI-Agentic%20AI-purple" />
+<img src="https://img.shields.io/badge/License-MIT-green" />
+</p>
+
+📌 1. Project Overview
+
+AI Smart Inbox is an intelligent messaging management platform designed to bring supported messaging notifications and conversations into one unified workspace.
+
+Modern communication applications generate a large number of notifications and messages every day. Important conversations can easily get buried under promotional messages, group notifications, and less relevant updates.
+
+AI Smart Inbox aims to solve this problem using AI-powered message classification, priority management, notification filtering, and intelligent reply assistance.
+
+Instead of constantly switching between messaging applications, users can manage their communication from a single dashboard.
+
+The initial goal is to build a personal-use application. In the future, the project will evolve into a scalable, multi-user SaaS product.
+
+🎯 Project Vision
+
+Build an intelligent communication management system that gives users control over their messages, attention, and communication workflow.
+
+Core Philosophy
+
+Your Messages. Your Priority. Your Control.
+
+✨ 2. Key Features
+2.1 Unified Smart Inbox
+
+Manage supported messaging notifications and conversations from one interface.
+
+Features:
+
+Unified message dashboard.
+Platform-based message filtering.
+Contact-based filtering.
+Message search.
+Message categorization.
+Conversation organization.
+Message preview.
+Conversation history where supported.
+
+Supported platforms planned:
+
+WhatsApp
+Instagram
+Telegram
+
+Platform integrations will depend on available official APIs, account eligibility, device permissions, and supported notification access.
+
+2.2 Selective Message Reading
+
+Allow users to inspect available message notification previews inside AI Smart Inbox without intentionally opening the original conversation.
+
+Features:
+
+Read available notification previews.
+Store permitted message previews.
+View messages from the Smart Inbox.
+Save important messages.
+Avoid intentionally opening the original application when only a preview is needed.
+Track preview availability separately from original platform read status.
+
+Important:
+
+Reading a notification preview does not guarantee that the original platform will preserve unread status in every situation.
+
+The application will not manipulate or bypass platform read receipts.
+
+2.3 AI Priority Management
+
+Automatically identify potentially important messages using AI and user preferences.
+
+Priority categories:
+
+Priority	Description
+Critical	Time-sensitive or urgent communication
+High	Important contacts and requests
+Normal	Regular conversations
+Low	Less relevant notifications
+Promotional	Promotional or non-actionable content
+
+Features:
+
+AI message classification.
+Priority scoring.
+VIP contact management.
+Manual priority overrides.
+Personalized classification.
+Explanation of AI decisions.
+Priority-based notification rules.
+2.4 VIP Contact Management
+
+Allow users to manually select important contacts.
+
+Features:
+
+Add VIP contacts.
+Remove VIP contacts.
+Assign contact priority.
+Create custom contact groups.
+Set contact-specific notification preferences.
+Override AI priority decisions.
+
+Example contact groups:
+
+Family
+Friends
+Work
+Business
+Important Contacts
+2.5 AI Reply Assistant
+
+Generate intelligent reply suggestions based on message content and available conversation context.
+
+Features:
+
+AI-generated reply drafts.
+Context-aware responses.
+Multiple reply tones.
+Professional and casual writing styles.
+Draft editing.
+Reply approval.
+Supported message sending.
+Reply history.
+
+Important: AI-generated messages will remain drafts until the user explicitly approves them.
+
+If a platform does not support sending through an authorized integration, the user will be directed to the original application to complete the reply.
+
+2.6 Reply Later
+
+Save messages that require a response at a later time.
+
+Features:
+
+Save messages for later.
+Create reminders.
+Track pending replies.
+Mark replies as completed.
+Reminder notifications.
+Follow-up management.
+2.7 Smart Notification Manager
+
+Reduce unnecessary interruptions by prioritizing notifications.
+
+Features:
+
+Priority-based alerts.
+VIP contact notifications.
+Quiet hours.
+Notification grouping.
+Custom notification rules.
+Low-priority notification filtering.
+Important message alerts.
+2.8 AI Message Summarization
+
+Understand multiple messages without manually reading every notification.
+
+Features:
+
+Message summaries.
+Group conversation summaries.
+Important information extraction.
+Action item identification.
+Daily communication digest.
+Conversation highlights.
+2.9 Multi-Platform Integration
+
+Build a modular integration architecture for supported messaging platforms.
+
+Planned integrations:
+
+Platform	Initial approach
+WhatsApp	Android notification previews
+Instagram	Android notification previews
+Telegram	Notification previews and supported Bot API integrations
+
+Integration capabilities will be declared independently:
+
+Receive notification previews.
+Retrieve history when authorized.
+Send messages when officially supported.
+Detect integration availability.
+Manage integration permissions.
+
+The application will not assume unrestricted access to personal inboxes.
+
+2.10 Future Features
+Voice-based inbox management.
+AI communication scheduling.
+Advanced conversation analytics.
+Custom AI communication rules.
+Desktop application.
+iOS companion application.
+Multi-user SaaS platform.
+Team communication workspace.
+🛠️ 3. Technology Stack
+Frontend
+Technology	Purpose
+Next.js	Web application
+React	UI development
+TypeScript	Type safety
+Tailwind CSS	Styling
+shadcn/ui	UI components
+TanStack Query	Server state management
+Backend
+Technology	Purpose
+Python 3.12	Backend development
+FastAPI	REST API
+Pydantic	Data validation
+SQLAlchemy	Database ORM
+Alembic	Database migrations
+WebSockets	Real-time communication
+AI and Intelligence
+Technology	Purpose
+LangGraph	Agent orchestration
+OpenAI API	Cloud AI
+Gemini API	Cloud AI
+Claude API	Cloud AI
+Ollama	Local AI experiments
+Database and Infrastructure
+Technology	Purpose
+PostgreSQL	Primary database
+pgvector	Semantic search
+Redis	Caching and queues
+Docker	Containerization
+Git	Version control
+GitHub Actions	CI/CD
+Android Integration
+Technology	Purpose
+Kotlin	Native Android development
+Android NotificationListenerService	Authorized notification access
+Android Jetpack	Android application components
+HTTPS API	Backend communication
+🏗️ 4. System Architecture
+text
+                       USER
+                         |
+             +-----------+-----------+
+             |                       |
+          WEB APP               ANDROID APP
+             |                       |
+             |                 NOTIFICATION
+             |                   LISTENER
+             |                       |
+             +-----------+-----------+
+                         |
+                    API GATEWAY
+                      FastAPI
+                         |
+               AUTHENTICATION LAYER
+                         |
+                 COMMUNICATION CORE
+                         |
+               +---------+---------+
+               |                   |
+          MESSAGE SERVICE     INTEGRATION
+                                  MANAGER
+                                   |
+                         +---------+---------+
+                         |         |         |
+                      WHATSAPP  INSTAGRAM  TELEGRAM
+                       ADAPTER    ADAPTER   ADAPTER
+                         |
+                 MESSAGE PROCESSING
+                         |
+                  AI PRIORITY ENGINE
+                         |
+             +-----------+-----------+
+             |           |           |
+         CLASSIFIER   SUMMARIZER   REPLY AI
+             |           |           |
+             +-----------+-----------+
+                         |
+                  SMART INBOX API
+                         |
+                +--------+--------+
+                |                 |
+             PostgreSQL         Redis
+                |
+              pgvector
+
+Architecture Principles
+Modular and independently maintainable services.
+Platform-independent messaging interfaces.
+Clear separation between notification previews and official message history.
+AI classification separated from user-defined priority rules.
+Approval required for sending messages.
+Secure storage of user communication data.
+Future multi-tenant SaaS compatibility.
+📁 5. Project Directory Structure
+text
+ai-smart-inbox/
+│
+├── frontend/
+│   ├── app/
+│   │   ├── dashboard/
+│   │   ├── inbox/
+│   │   ├── priority/
+│   │   ├── reply-later/
+│   │   ├── contacts/
+│   │   ├── settings/
+│   │   └── integrations/
+│   │
+│   ├── components/
+│   │   ├── inbox/
+│   │   ├── messages/
+│   │   ├── contacts/
+│   │   ├── dashboard/
+│   │   └── shared/
+│   │
+│   ├── hooks/
+│   ├── services/
+│   ├── lib/
+│   ├── types/
+│   └── public/
+│
+├── backend/
+│   ├── app/
+│   │   ├── api/
+│   │   │   └── v1/
+│   │   │       ├── inbox.py
+│   │   │       ├── messages.py
+│   │   │       ├── contacts.py
+│   │   │       ├── drafts.py
+│   │   │       └── integrations.py
+│   │   │
+│   │   ├── core/
+│   │   │   ├── config.py
+│   │   │   ├── security.py
+│   │   │   └── logging.py
+│   │   │
+│   │   ├── models/
+│   │   │   ├── message.py
+│   │   │   ├── contact.py
+│   │   │   ├── account.py
+│   │   │   ├── priority.py
+│   │   │   └── reply_draft.py
+│   │   │
+│   │   ├── schemas/
+│   │   ├── database/
+│   │   ├── repositories/
+│   │   │
+│   │   ├── services/
+│   │   │   ├── inbox_service.py
+│   │   │   ├── message_service.py
+│   │   │   ├── contact_service.py
+│   │   │   ├── notification_service.py
+│   │   │   └── approval_service.py
+│   │   │
+│   │   ├── agents/
+│   │   │   ├── priority_classifier.py
+│   │   │   ├── message_summarizer.py
+│   │   │   └── reply_assistant.py
+│   │   │
+│   │   ├── integrations/
+│   │   │   └── messaging/
+│   │   │       ├── base.py
+│   │   │       ├── registry.py
+│   │   │       ├── whatsapp.py
+│   │   │       ├── instagram.py
+│   │   │       └── telegram.py
+│   │   │
+│   │   └── main.py
+│   │
+│   ├── tests/
+│   ├── migrations/
+│   └── pyproject.toml
+│
+├── android/
+│   ├── app/
+│   │   └── src/
+│   │       └── main/
+│   │           ├── java/
+│   │           ├── res/
+│   │           └── AndroidManifest.xml
+│   └── build.gradle.kts
+│
+├── infrastructure/
+│   ├── docker/
+│   ├── monitoring/
+│   └── deployment/
+│
+├── docs/
+│   ├── architecture.md
+│   ├── database-schema.md
+│   ├── api-documentation.md
+│   ├── integrations.md
+│   ├── security.md
+│   └── development-roadmap.md
+│
+├── scripts/
+│
+├── .github/
+│   └── workflows/
+│       ├── backend-tests.yml
+│       └── frontend-checks.yml
+│
+├── .env.example
+├── .gitignore
+├── docker-compose.yml
+├── LICENSE
+└── README.md
+
+💻 6. Development Environment
+Recommended Hardware
+Component	Configuration
+CPU	AMD Ryzen 5 5600H
+RAM	16 GB
+Storage	512 GB SSD
+GPU	AMD Dedicated GPU
+Operating System	Windows 11
+Required Software
+Visual Studio Code
+Python 3.12
+Node.js 22 LTS
+Git
+Docker Desktop
+WSL2
+Ubuntu 24.04
+PostgreSQL
+Redis
+
+Development will use Windows 11 with Ubuntu through WSL2.
+
+The Android notification integration will require a separate Android development environment and a compatible Android device or emulator.
+
+🚀 7. Installation and Setup
+Prerequisites
+
+Install the required tools before starting development.
+
+Step 1: Clone Repository
+bash
+git clone <YOUR_GITHUB_REPOSITORY_URL>
+
+cd ai-smart-inbox
+
+Step 2: Backend Setup
+bash
+cd backend
+
+python -m venv .venv
+
+
+Activate environment.
+
+Windows:
+
+powershell
+.venv\Scripts\activate
+
+
+Linux / WSL:
+
+bash
+source .venv/bin/activate
+
+
+Install backend dependencies:
+
+bash
+pip install -e ".[dev]"
+
+Step 3: Frontend Setup
+bash
+cd frontend
+
+npm install
+
+Step 4: Configure Environment Variables
+
+Create a .env file inside the backend directory.
+
+Example:
+
+env
+APP_NAME=AI Smart Inbox
+APP_ENV=development
+DEBUG=true
+
+DATABASE_URL=postgresql+psycopg://postgres:password@localhost:5432/smart_inbox
+
+REDIS_URL=redis://localhost:6379/0
+
+SECRET_KEY=replace_with_secure_random_secret
+
+LLM_PROVIDER=ollama
+
+OPENAI_API_KEY=
+GEMINI_API_KEY=
+ANTHROPIC_API_KEY=
+
+OLLAMA_BASE_URL=http://localhost:11434
+
+CORS_ORIGINS=http://localhost:3000
+
+
+Do not commit real credentials to GitHub.
+
+Step 5: Start Infrastructure
+
+From the project root:
+
+bash
+docker compose up -d postgres redis
+
+Step 6: Run Backend
+bash
+cd backend
+
+uvicorn app.main:app --reload
+
+
+Backend URL:
+
+text
+http://localhost:8000
+
+
+API documentation:
+
+text
+http://localhost:8000/docs
+
+Step 7: Run Frontend
+bash
+cd frontend
+
+npm run dev
+
+
+Frontend URL:
+
+text
+http://localhost:3000
+
+
+Note: The initial repository must include the corresponding Docker Compose, Python project configuration, and application entry-point files before these commands can run successfully. Setup commands will be validated as each module is implemented.
+
+🗄️ 8. Database Architecture
+
+PostgreSQL will be the primary database.
+
+Planned Database Tables
+Table	Description
+users	Application users
+connected_accounts	Platform connections
+contacts	Contact information
+messages	Stored message previews and authorized message records
+message_priorities	AI and manual priority decisions
+reply_drafts	AI-generated replies
+notification_rules	Notification preferences
+message_reminders	Reply-later reminders
+integration_events	Integration activity
+approval_records	User-approved actions
+Message Data Model
+
+Example:
+
+json
+{
+  "id": "message_001",
+  "platform": "whatsapp",
+  "sender_id": "contact_001",
+  "content": "Can we discuss the project today?",
+  "source_type": "notification_preview",
+  "priority": "high",
+  "priority_score": 85,
+  "is_vip": true,
+  "reply_status": "pending",
+  "original_read_status": "unknown",
+  "created_at": "2027-01-01T10:00:00Z"
+}
+
+
+The original read status must only be updated when trustworthy information is available from the supported platform integration.
+
+Notification previews and full conversation records must be distinguishable.
+
+🧠 9. AI Priority Engine
+
+The priority engine combines user preferences and AI classification.
+
+Initial Priority Scoring
+text
+Priority Score =
+
+40% Contact Importance
+35% Message Urgency
+15% Context Relevance
+10% Manual Preference
+
+
+Each category is normalized between 0 and 100.
+
+Example:
+
+python
+def calculate_priority(
+    contact_score: float,
+    urgency_score: float,
+    relevance_score: float,
+    manual_score: float
+) -> float:
+
+    return (
+        contact_score * 0.40
+        + urgency_score * 0.35
+        + relevance_score * 0.15
+        + manual_score * 0.10
+    )
+
+
+Manual VIP settings will override automatic classification when configured.
+
+The scoring model will be evaluated and adjusted using actual user feedback.
+
+🔌 10. Integration Architecture
+
+All messaging platforms will implement a common connector interface.
+
+Example:
+
+python
+from abc import ABC, abstractmethod
+
+
+class MessagingConnector(ABC):
+
+    @abstractmethod
+    async def connect(self):
+        pass
+
+    @abstractmethod
+    async def disconnect(self):
+        pass
+
+    @abstractmethod
+    async def get_capabilities(self):
+        pass
+
+    @abstractmethod
+    async def get_available_messages(self):
+        pass
+
+    @abstractmethod
+    async def send_message(self, recipient, content):
+        pass
+
+
+Individual platform adapters will implement only the capabilities officially available to them.
+
+Platform Integration Strategy
+
+WhatsApp
+
+Initial: authorized Android notification previews.
+Future: eligible WhatsApp Business integrations.
+Personal inbox access and sending are not assumed.
+
+Instagram
+
+Initial: authorized Android notification previews.
+Future: eligible Instagram Messaging API integrations.
+Professional account and API permissions may be required.
+
+Telegram
+
+Initial: authorized notification previews.
+Future: Telegram Bot API integrations.
+Bot API access is not equivalent to unrestricted personal-account access.
+Integration Capability Registry
+
+Each connector will expose capabilities such as:
+
+json
+{
+  "platform": "telegram",
+  "receive_preview": true,
+  "read_history": false,
+  "send_message": false,
+  "connection_status": "available"
+}
+
+
+The actual values must come from the connector's verified capabilities rather than assumed support.
+
+🔐 11. Security and Privacy
+
+Communication data is sensitive. Security must be part of the initial architecture.
+
+Security principles:
+
+Encrypt sensitive credentials.
+Never expose API keys in frontend code.
+Use authenticated API requests.
+Implement user-level access controls.
+Store only necessary message information.
+Allow users to delete stored previews.
+Allow users to disconnect integrations.
+Protect uploaded files and stored data.
+Implement rate limiting.
+Keep audit records for sensitive operations.
+Require explicit approval before sending messages.
+Prevent unauthorized agent access to communication data.
+Privacy Modes
+
+Standard Mode
+
+Uses supported cloud AI services for message classification and reply generation, subject to user consent.
+
+Private Mode
+
+Uses local AI models where available and avoids sending message content to cloud AI providers.
+
+🧪 12. Testing Strategy
+
+The project will use automated tests throughout development.
+
+Backend Testing
+pytest
+API endpoint tests.
+Database tests.
+Connector interface tests.
+AI classification tests.
+Reply approval tests.
+Frontend Testing
+Component testing.
+Form validation.
+Inbox interaction tests.
+Integration settings tests.
+Android Testing
+Notification permission tests.
+Notification parsing tests.
+Duplicate notification handling.
+Background service lifecycle.
+Secure backend communication.
+Integration Testing
+Platform capability detection.
+Message preview synchronization.
+Priority classification.
+Draft generation.
+Approval workflow.
+Error handling.
+📅 13. Development Roadmap
+Phase 1 — Project Foundation
+Initialize GitHub repository.
+Create backend structure.
+Create frontend structure.
+Configure Python environment.
+Configure PostgreSQL.
+Configure Redis.
+Add application configuration.
+Add health-check endpoint.
+Add initial tests.
+Phase 2 — Communication Core
+Implement messaging connector interface.
+Create platform registry.
+Create communication database models.
+Implement message repository.
+Implement message service.
+Create integration capability registry.
+Phase 3 — Unified Inbox
+Build dashboard.
+Build message list.
+Add platform filters.
+Add contact filters.
+Add message search.
+Add message details.
+Add responsive interface.
+Phase 4 — Android Notification Integration
+Initialize Android project.
+Implement notification listener.
+Implement permission screen.
+Extract permitted notification previews.
+Detect duplicate notifications.
+Securely synchronize previews with backend.
+Implement notification lifecycle handling.
+Phase 5 — Messaging Integrations
+WhatsApp notification adapter.
+Instagram notification adapter.
+Telegram integration adapter.
+Implement connector capability checks.
+Add integration settings.
+Add connection status monitoring.
+Phase 6 — AI Priority Management
+Build priority classifier.
+Implement priority scoring.
+Implement VIP contacts.
+Add manual priority overrides.
+Add classification explanations.
+Add user feedback mechanism.
+Phase 7 — Reply Later
+Save messages.
+Create reminders.
+Implement pending reply list.
+Add reminder notifications.
+Track completed replies.
+Phase 8 — AI Reply Assistant
+Integrate LLM provider.
+Implement reply generation.
+Add tone selection.
+Add draft editing.
+Add approval workflow.
+Integrate officially supported sending methods.
+Phase 9 — Smart Notifications
+Priority notification rules.
+VIP alerts.
+Quiet hours.
+Notification grouping.
+Custom notification preferences.
+Phase 10 — AI Summaries
+Message summarization.
+Group conversation summaries.
+Action item extraction.
+Daily communication digest.
+Phase 11 — Production and SaaS
+Authentication.
+Multi-user architecture.
+User data isolation.
+Subscription management.
+Usage tracking.
+Admin dashboard.
+Production monitoring.
+Security audits.
+Public deployment.
+🌿 14. GitHub Branching Strategy
+
+Use a feature-based Git workflow.
+
+Main Branches
+text
+main
+  |
+  └── develop
+        |
+        ├── feature/project-foundation
+        ├── feature/communication-foundation
+        ├── feature/unified-inbox
+        ├── feature/android-notifications
+        ├── feature/messaging-integrations
+        ├── feature/message-priority
+        ├── feature/reply-later
+        ├── feature/ai-reply-assistant
+        ├── feature/smart-notifications
+        ├── feature/message-summaries
+        └── feature/saas-platform
+
+Commit Message Convention
+
+Use Conventional Commits.
+
+Prefix	Purpose
+feat	New feature
+fix	Bug fix
+docs	Documentation
+refactor	Code restructuring
+test	Testing
+chore	Maintenance
+perf	Performance improvements
+Example Commits
+bash
+git commit -m "chore: initialize project repository"
+
+git commit -m "feat: setup FastAPI backend"
+
+git commit -m "feat: initialize Next.js frontend"
+
+git commit -m "feat: integrate PostgreSQL database"
+
+git commit -m "feat: add messaging connector interfaces"
+
+git commit -m "feat: implement unified inbox"
+
+git commit -m "feat: add Android notification listener"
+
+git commit -m "feat: implement AI message classification"
+
+git commit -m "feat: add VIP contact management"
+
+git commit -m "feat: implement reply later functionality"
+
+git commit -m "feat: add AI reply assistant"
+
+git commit -m "test: add communication integration tests"
+
+
+Each feature should be developed on its own branch, tested, and merged through a pull request.
+
+📈 15. Project Milestones
+Version	Milestone
+v0.1.0	Repository and architecture
+v0.2.0	Communication foundation
+v0.3.0	Unified inbox
+v0.4.0	Android notification integration
+v0.5.0	AI priority engine
+v0.6.0	Reply later
+v0.7.0	AI reply assistant
+v0.8.0	Smart notifications
+v0.9.0	AI message summaries
+v1.0.0	Personal-use release
+v2.0.0	Multi-user SaaS release
+
+Version numbers represent planned milestones, not currently released functionality.
+
+🚀 16. Future Product Vision
+
+AI Smart Inbox will initially be a personal communication assistant.
+
+The long-term goal is to turn it into a standalone SaaS product that helps individuals and teams manage digital communication more intelligently.
+
+Potential future capabilities:
+
+AI-powered communication workspace.
+Intelligent message prioritization.
+Personalized AI communication preferences.
+Multiple connected messaging services.
+Team inbox management.
+Advanced analytics.
+Subscription-based plans.
+Cross-platform applications.
+🤝 17. Development Principles
+Build small, independent features.
+Use separate Git branches for features.
+Write tests before merging.
+Keep the architecture modular.
+Avoid unnecessary complexity.
+Protect private communication data.
+Document important technical decisions.
+Never assume unsupported messaging platform capabilities.
+Keep AI-generated replies under user control.
+Maintain a stable main branch.
+📄 18. License
+
+This project is licensed under the MIT License.
+
+See the LICENSE file for details.
+
+👨‍💻 19. Project Information
+Field	Details
+Project	AI Smart Inbox
+Repository	ai-smart-inbox
+Category	Agentic AI / Communication Management
+Architecture	Modular / API-driven
+Initial Platform	Web + Android
+Initial Target	Personal Use
+Future Target	Public SaaS
+Development Status	Initial Development
+License	MIT
+
+<p align="center">
+<strong>AI Smart Inbox</strong>
+</p>
+
+<p align="center">
+Your Messages. Your Priority. Your Control.
+</p>
+
+<p align="center">
+Building a smarter way to manage digital communication.
+</p>
