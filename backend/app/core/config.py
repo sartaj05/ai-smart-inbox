@@ -9,6 +9,9 @@ class Settings(BaseSettings):
     debug: bool = True
     api_v1_prefix: str = "/api/v1"
     cors_origins: list[str] = ["http://localhost:3000"]
+    database_url: str = (
+        "postgresql+psycopg://postgres:local_dev_password@localhost:5432/smart_inbox"
+    )
 
     model_config = SettingsConfigDict(
         env_file=(".env", "../.env"),

@@ -1,6 +1,8 @@
+import Link from "next/link";
+
 const foundationItems = [
-  "FastAPI health API",
-  "Next.js application shell",
+  "FastAPI inbox API",
+  "React inbox screen",
   "PostgreSQL and Redis services",
   "Environment-safe configuration",
 ];
@@ -9,7 +11,7 @@ export default function Home() {
   return (
     <main className="page-shell">
       <section className="hero-card" aria-labelledby="page-title">
-        <p className="eyebrow">AI Smart Inbox · v0.1.0</p>
+        <p className="eyebrow">AI Smart Inbox / v0.1.0</p>
         <h1 id="page-title">Your messages. Your priority. Your control.</h1>
         <p className="hero-copy">
           A calm workspace for organizing important conversations, reducing notification noise,
@@ -17,8 +19,11 @@ export default function Home() {
         </p>
         <div className="status-pill" role="status">
           <span className="status-dot" aria-hidden="true" />
-          Project foundation is ready
+          Inbox API is ready
         </div>
+        <Link className="primary-link" href="/inbox">
+          Open inbox
+        </Link>
       </section>
 
       <section className="foundation-section" aria-labelledby="foundation-title">
@@ -29,7 +34,7 @@ export default function Home() {
         <ul className="foundation-list">
           {foundationItems.map((item) => (
             <li key={item}>
-              <span aria-hidden="true">✓</span>
+              <span aria-hidden="true">OK</span>
               {item}
             </li>
           ))}
